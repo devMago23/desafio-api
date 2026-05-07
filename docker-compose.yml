@@ -1,0 +1,11 @@
+version: '4'
+services:
+  db:
+    image: postgres
+    environment:
+       POSTGRES_PASSWORD: atletas
+       POSTGRES_USER: atletas
+       POSTGRES_DB: atletas
+    ports:
+      - "5432:5432"
+

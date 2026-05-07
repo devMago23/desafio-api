@@ -1,0 +1,23 @@
+from datetime import datetime
+from sqlalchemy import Float, ForeignKey, Integer, String
+from atletas_api.categorias.models import CategoriaModel
+from atletas_api.centro_treinamento.models import CentroTreinamentoModel
+from atletas_api.generics.models import BaseModel
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+class AtletaModel(BaseModel):
+   __tablename__='atletas'
+   pk_id= Mapped[int]= mapped_column(Integer,primary_key=True)
+   nome: Mapped[str]= mapped_column(String(50),nullable=False)
+   idade: Mapped[int]= mapped_column(Integer,nullable=False)
+   cpf: Mapped[str]= mapped_column(String(11),unique=True,nullable=False)
+   peso: Mapped[Float]=mapped_column(Float,nullable=False)
+   altura: Mapped[Float]=mapped_column(Float,nullable=False)
+   genero: Mapped[str]=mapped_column(String(1),nullable=False)
+   created_at: Mapped[datetime]=mapped_column(datetime, nullable=False)
+   categoria: Mapped['CategoriaModel']= relationship(back_populates='atletas')
+   categoria_id: Mapped[int] =mapped_column(ForeignKey('categorias.pk_id'))
+   centro_treinamento: Mapped['CentroTreinamentoModel']= relationship(back_populates='atletas')
+   centro_treinamento_id: Mapped[int] =mapped_column(ForeignKey('centros_treinamento.pk_id'))
+  
+  
